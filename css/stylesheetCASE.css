@@ -251,7 +251,8 @@ header aside{
 #CASE8,
 #CASE9,
 #CASE2,
-#CASE5 {
+#CASE5,
+#CASE10 {
     cursor: pointer;
     position: relative;
 }
@@ -264,7 +265,8 @@ header aside{
 #CASE8:hover .popup-words,
 #CASE9:hover .popup-words,
 #CASE2:hover .popup-words,
-#CASE5:hover .popup-words {
+#CASE5:hover .popup-words,
+#CASE10:hover .popup-words{
     opacity: 1;
     top: 46.5%;
     left: 35%;
@@ -278,7 +280,8 @@ header aside{
 #CASE8:not(.popup-opened):hover::before,
 #CASE9:not(.popup-opened):hover::before,
 #CASE2:not(.popup-opened):hover::before,
-#CASE5:not(.popup-opened):hover::before {
+#CASE5:not(.popup-opened):hover::before,
+#CASE10:not(.popup-opened):hover::before {
     content: '';
     position: absolute;
     top: 5%;
@@ -298,7 +301,8 @@ header aside{
 #CASE8.popup-opened:hover .popup-words,
 #CASE9.popup-opened:hover .popup-words,
 #CASE2.popup-opened:hover .popup-words,
-#CASE5.popup-opened:hover .popup-words {
+#CASE5.popup-opened:hover .popup-words,
+#CASE10.popup-opened:hover .popup-words {
     opacity: 0;
     cursor: default;
 }
