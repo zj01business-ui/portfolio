@@ -80,7 +80,9 @@ header aside{
     bottom: 1em;
 }
 /* BANNER-BUTTON */
-.BANNER3-BUTTON{
+.BANNER3-BUTTON {
+    display: inline-block;
+    box-sizing: border-box;
     width: 220px;
     font-size: 16px;
     background-color: black;
@@ -89,14 +91,16 @@ header aside{
     padding: 1em 0em;
     margin-top: 10em;
     cursor: pointer;
-    border: none;
+    border: 2px solid transparent;
+    text-align: center;
+    text-decoration: none;
 }
-.BANNER3-BUTTON:hover{
+
+.BANNER3-BUTTON:hover {
     background-color: white;
     color: black;
     border: black solid 2px;
 }
-
 /* Form Styles */
 .banner-form {
     position: relative;

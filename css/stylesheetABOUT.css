@@ -40,20 +40,31 @@ text-align: right; font-family: 字体圈欣意LOGO体; font-size: 50px; font-we
 position: relative;
 bottom: 0.8em;
 }
-.BANNER2-BUTTON{
+.BANNER2-BUTTON {
+    display: inline-block;
     width: 220px;
+    box-sizing: border-box;
+
     background-color: white;
     color: black;
+
     font-size: 16px;
+    text-align: center;
+    text-decoration: none;
+
     border-radius: 10em;
-    padding: 1em 0em;
+    padding: 1em 0;
+
     margin-top: 6em;
     margin-left: -0.5em;
+
     cursor: pointer;
-    border: none;
+    border: 1px solid transparent;
+
+    transition: background-color 0.3s, color 0.3s, border 0.3s;
 }
 
-.BANNER2-BUTTON:hover{
+.BANNER2-BUTTON:hover {
     background-color: black;
     color: white;
     border: white solid 1px;
