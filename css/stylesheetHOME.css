@@ -136,7 +136,7 @@ h2 {
     z-index: -1;
     width: 100%;
     height: 100%;
-    bottom: 3em;
+    /* bottom: 3em; */
     left: 0;
 }
 #container {
@@ -160,7 +160,7 @@ h2 {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    margin-top: 5em;
+    /* margin-top: 2em; */
     font-size: 30px;
     color: white;
 }
@@ -223,7 +223,7 @@ h2 {
 
 /* Project Case Styles */
 #MY-PROJECT-CASE {
-    margin-top: 15em;
+    margin-top: 2em;
     display: flex;
     flex-direction: column;
 }
@@ -271,4 +271,509 @@ li.home-menu {
 
 li.home-menu a {
     color: black;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ========================================
+   MY SKILLS SECTION
+======================================== */
+
+#MY-SKILLS-SECTION {
+    position: relative;
+    width: 100%;
+    padding: 3em 0 5em;
+    overflow: hidden;
+}
+
+#MY-SKILLS-SECTION h2 {
+    text-align: center;
+    font-size: 30px;
+    letter-spacing: 2px;
+    margin-top: 2em;
+}
+
+
+/* ========================================
+   OUTER CONTAINER
+======================================== */
+
+#SKILL-OUTER-CONTAINER {
+    position: relative;
+    width: 100%;
+    padding: 2em;
+    margin: 3em 0em 1em 0em;
+
+    /* background: linear-gradient(145deg, #f8faff, #edf3fc); */
+    background: white;
+
+    border: 1px solid #e1e8f3;
+    border-radius: 2em;
+
+    box-shadow: 0 15px 45px rgba(30, 58, 138, 0.08);
+
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   CATEGORY SLIDESHOW
+======================================== */
+
+#SKILL-SLIDESHOW {
+    display: flex;
+    align-items: center;
+    gap: 1.2em;
+    width: 100%;
+}
+
+
+/* Actual scrolling viewport */
+
+#SKILL-SLIDESHOW-VIEWPORT {
+    flex: 1;
+    min-width: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+
+    scrollbar-width: none;
+}
+
+#SKILL-SLIDESHOW-VIEWPORT::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* Holds all category panels */
+
+#SKILL-PANEL-CONTAINER {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+
+    gap: 1.5em;
+    width: 100%;
+
+    overflow: visible;
+}
+
+
+/* ========================================
+   OUTER SLIDESHOW ARROWS
+======================================== */
+
+.SKILL-SLIDE-ARROW {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    color: white;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 21px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25);
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.SKILL-SLIDE-ARROW:hover {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+
+    transform: scale(1.12);
+
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+}
+
+.SKILL-SLIDE-ARROW:active {
+    transform: scale(0.92);
+}
+
+
+/* ========================================
+   CATEGORY PANELS
+======================================== */
+
+.SKILL-PANEL {
+    position: relative;
+
+    flex: 0 0 calc((100% - 3em) / 3);
+    min-width: 0;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.06);
+
+    scroll-snap-align: start;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.SKILL-PANEL:hover {
+    transform: translateY(-5px);
+
+    border-color: #bfdbfe;
+
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.12);
+}
+
+
+/* ========================================
+   CATEGORY BANNER
+======================================== */
+
+.SKILL-PANEL-BANNER {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-height: 115px;
+
+    padding: 1.5em 1em;
+
+    text-align: center;
+
+    background: linear-gradient(135deg, #172554, #1e40af);
+
+    box-sizing: border-box;
+}
+
+.SKILL-PANEL-BANNER h3 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.SKILL-PANEL-BANNER p {
+    margin: 10px 0 0;
+
+    color: #bfdbfe;
+
+    font-size: 12px;
+    letter-spacing: 0.4px;
+}
+
+
+/* ========================================
+   INDIVIDUAL SKILL NAVIGATION
+======================================== */
+
+.SKILL-PANEL-NAVIGATION {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+
+    padding: 1.5em 0.7em;
+}
+
+
+/* ========================================
+   INNER SKILL ARROWS
+======================================== */
+
+.SKILL-ARROW {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 30px;
+    height: 30px;
+
+    color: #2563eb;
+    background: #eff6ff;
+
+    border: 1px solid #dbeafe;
+    border-radius: 50%;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        color 0.25s ease,
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.SKILL-ARROW:hover {
+    color: white;
+    background: #2563eb;
+
+    transform: scale(1.1);
+}
+
+.SKILL-ARROW:active {
+    transform: scale(0.9);
+}
+
+
+/* ========================================
+   DYNAMIC ARROW VISIBILITY
+======================================== */
+
+.SKILL-ARROW.is-unavailable,
+.SKILL-SLIDE-ARROW.is-unavailable {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+
+/* ========================================
+   SKILL LOGO TRACK
+======================================== */
+
+.SKILL-TRACK {
+    display: flex;
+    align-items: center;
+    gap: 1.2em;
+
+    flex: 1;
+    min-width: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 1em 0.5em;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+
+    scrollbar-width: none;
+}
+
+.SKILL-TRACK::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* ========================================
+   INDIVIDUAL SKILL CARD
+======================================== */
+
+.SKILL-ITEM {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    flex: 0 0 85px;
+    min-width: 85px;
+
+    padding: 12px 5px;
+
+    text-align: center;
+
+    background: #f8fafc;
+
+    border: 1px solid #edf2f7;
+    border-radius: 12px;
+
+    box-sizing: border-box;
+
+    scroll-snap-align: start;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.SKILL-ITEM:hover {
+    transform: translateY(-5px);
+
+    background: #eff6ff;
+    border-color: #bfdbfe;
+
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.1);
+}
+
+
+/* ========================================
+   SKILL LOGO
+======================================== */
+
+.SKILL-ITEM img {
+    display: block;
+
+    width: 60px;
+    height: 60px;
+
+    max-width: none;
+    max-height: none;
+
+    object-fit: contain;
+    object-position: center;
+
+    flex-shrink: 0;
+
+    transition: transform 0.25s ease;
+}
+
+.SKILL-ITEM:hover img {
+    transform: scale(1.08);
+}
+
+
+/* ========================================
+   SKILL NAME
+======================================== */
+
+.SKILL-ITEM p {
+    margin: 10px 0 0;
+
+    color: #334155;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media screen and (max-width: 1000px) {
+
+    #SKILL-OUTER-CONTAINER {
+        width: 95%;
+        padding: 1.5em;
+    }
+
+    .SKILL-PANEL {
+        flex-basis: calc((100% - 1.5em) / 2);
+    }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+    #SKILL-OUTER-CONTAINER {
+        padding: 1em;
+        border-radius: 16px;
+    }
+
+    #SKILL-SLIDESHOW {
+        gap: 0.5em;
+    }
+
+    .SKILL-PANEL {
+        flex-basis: 100%;
+    }
+
+    .SKILL-SLIDE-ARROW {
+        width: 36px;
+        height: 36px;
+
+        font-size: 16px;
+    }
+
+    .SKILL-PANEL-BANNER {
+        min-height: 95px;
+    }
+
+    .SKILL-PANEL-BANNER h3 {
+        font-size: 17px;
+    }
+
+    .SKILL-ITEM img {
+        width: 48px;
+        height: 48px;
+    }
+
+}
+
+
+/* ========================================
+   ACCESSIBILITY: REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #SKILL-SLIDESHOW-VIEWPORT,
+    .SKILL-TRACK {
+        scroll-behavior: auto;
+    }
+
+    .SKILL-PANEL,
+    .SKILL-ITEM,
+    .SKILL-ITEM img,
+    .SKILL-ARROW,
+    .SKILL-SLIDE-ARROW {
+        transition: none;
+    }
+
 }

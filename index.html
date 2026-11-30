@@ -16,6 +16,7 @@
         <link rel="stylesheet" href="css/CommonStyles.css" type="text/css">
         <link rel="stylesheet" href="css/stylesheetHOME.css" type="text/css">
         <script src="jsStyle/jsStyles.js"></script>
+        <script src="jsStyle/index.js"></script>
         <script type="application/ld+json">
                 {
                     "@context": "https://schema.org",
@@ -44,11 +45,11 @@
                         </span>
                     </p>
                     <p class="BANNER-DESCRIPTION">
-                        a versatile professional in
+                        An aspiring software engineer
                         <br>
-                        the realm of technology
+                        interested in building reliable systems,
                         <br>
-                        and design.
+                        exploring AI and solving technical problems.
                     </p>
                 </aside>
                 <div>
@@ -67,11 +68,19 @@
                         >
                         <div id="rectangle"></div>
                         <p>
-                            Hello, I'm Koh Zi Jie, a versatile professional in the realm of technology and design. With a mastery of programming languages such as HTML, CSS, SQL, Python, and C#, I navigate the digital landscape with finesse.
+                            Hello, I'm Koh Zi Jie, a computing student with a background
+    in Infocomm and Media Engineering and an interest in software
+    engineering, artificial intelligence and system engineering.
                             <br>
-                            My expertise extends beyond code - I excel in crafting engaging and visually appealing web designs. From refining user interfaces to creating eye-catching icons, I thrive on the intersection of creativity and functionality...
+                            My technical interests span full-stack development, AI and
+    computing, system infrastructure and database management.
+    I enjoy developing applications while exploring how systems
+    are designed, connected, deployed and maintained.
                             <br>
-                            Not limited to the virtual realm, I specialize in product modification and advertisement design, breathing new life into concepts and campaigns. My commitment to excellence is reflected in my work, where every project is a testament to precision and innovation.
+                            I'm continuously strengthening my technical foundations
+    through hands-on projects, experimentation and learning,
+    with a particular interest in building reliable and scalable
+    software systems.
                         </p>
                         <div>
                             <button onclick="location.href='about.html'" class="ABOUT-ME-SECTION-BUTTON">More+</button>
@@ -87,29 +96,140 @@
                 <aside id="HOME-TEXTURE">
                     <img src="Assets/HOME_PAGE_TEXTURE.png" alt="TEXTURE" title="TEXTURE">
                 </aside>
-                <div id="container">
-                    <div>
-                        <img src="Assets/PYTHON.png" alt="Python" title="Python">
-                    </div>
-                    <div>
-                        <img src="Assets/HTML+CSS.png" alt="HTML+CSS" title="HTML+CSS">
-                    </div>
-                    <div>
-                        <img src="Assets/SQL.png" alt="SQL" title="SQL">
-                    </div>
-                    <div>
-                        <img src="Assets/C-SHARP.png" alt="C#" title="C#">
-                    </div>
-                    <div>
-                        <img src="Assets/PS.png" alt="Photoshop" title="Photoshop">
-                    </div>
-                    <div>
-                        <img src="Assets/AI.png" alt="Illustrator" title="Illustrator">
+                <!-- LARGE WHITE OUTER CONTAINER -->
+                <div id="SKILL-OUTER-CONTAINER">
+                    <div id="SKILL-SLIDESHOW">
+                        <!-- PREVIOUS CATEGORY BUTTON -->
+                        <button
+                            id="SKILL-PREV"
+                            class="SKILL-SLIDE-ARROW"
+                            aria-label="Previous categories"
+                            type="button"
+                        >
+                            &#10094;
+                        </button>
+                        <!-- CATEGORY VIEWPORT -->
+                        <div id="SKILL-SLIDESHOW-VIEWPORT">
+                            <div id="SKILL-PANEL-CONTAINER">
+                                <!-- FULL STACK -->
+                                <div class="SKILL-PANEL">
+                                    <div class="SKILL-PANEL-BANNER">
+                                        <h3>FULL STACK</h3>
+                                        <p>Development & Programming</p>
+                                    </div>
+                                    <div class="SKILL-PANEL-NAVIGATION">
+                                        <button class="SKILL-ARROW" aria-label="Scroll left" type="button">
+                                            &#10094;
+                                        </button>
+                                        <div class="SKILL-TRACK" id="FULLSTACK-SKILLS"></div>
+                                        <button class="SKILL-ARROW" aria-label="Scroll right" type="button">
+                                            &#10095;
+                                        </button>
+                                    </div>
+                                </div>
+                                <!-- INFRASTRUCTURE -->
+                                <div class="SKILL-PANEL">
+                                    <div class="SKILL-PANEL-BANNER">
+                                        <h3>INFRASTRUCTURE</h3>
+                                        <p>Cloud, DevOps & Systems</p>
+                                    </div>
+                                    <div class="SKILL-PANEL-NAVIGATION">
+                                        <button class="SKILL-ARROW" aria-label="Scroll left" type="button">
+                                            &#10094;
+                                        </button>
+                                        <div class="SKILL-TRACK" id="INFRASTRUCTURE-SKILLS"></div>
+                                        <button class="SKILL-ARROW" aria-label="Scroll right" type="button">
+                                            &#10095;
+                                        </button>
+                                    </div>
+                                </div>
+                                <!-- AI & COMPUTING -->
+                                <div class="SKILL-PANEL">
+                                    <div class="SKILL-PANEL-BANNER">
+                                        <h3>AI & COMPUTING</h3>
+                                        <p>Artificial Intelligence & Computing</p>
+                                    </div>
+                                    <div class="SKILL-PANEL-NAVIGATION">
+                                        <button class="SKILL-ARROW" aria-label="Scroll left" type="button">
+                                            &#10094;
+                                        </button>
+                                        <div class="SKILL-TRACK" id="AI-SKILLS"></div>
+                                        <button class="SKILL-ARROW" aria-label="Scroll right" type="button">
+                                            &#10095;
+                                        </button>
+                                    </div>
+                                </div>
+                                <!-- DATABASE -->
+                                <div class="SKILL-PANEL">
+                                    <div class="SKILL-PANEL-BANNER">
+                                        <h3>DATABASE</h3>
+                                        <p>Data Storage & Management</p>
+                                    </div>
+                                    <div class="SKILL-PANEL-NAVIGATION">
+                                        <button class="SKILL-ARROW" aria-label="Scroll left" type="button">
+                                            &#10094;
+                                        </button>
+                                        <div class="SKILL-TRACK" id="DATABASE-SKILLS"></div>
+                                        <button class="SKILL-ARROW" aria-label="Scroll right" type="button">
+                                            &#10095;
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- NEXT CATEGORY BUTTON -->
+                        <button
+                            id="SKILL-NEXT"
+                            class="SKILL-SLIDE-ARROW"
+                            aria-label="Next categories"
+                            type="button"
+                        >
+                            &#10095;
+                        </button>
                     </div>
                 </div>
+                <section class="MY-SERVICE-SECTION">
+                    <h2>MY SERVICE</h2>
+                    <aside id="HOME-TEXTURE">
+                        <img src="Assets/HOME_PAGE_TEXTURE.png" alt="TEXTURE" title="TEXTURE">
+                    </aside>
+                    <div id="MY-SERVICE-GRID-CONTAINER">
+                        <div class="grid-item">
+                            <div class="service-info-top-web-production">
+                                <p class="SERVICE-NUMBER">01</p>
+                                <p class="SERVICE-DESCRIPTION">WEB&nbsp;PRODUCTION</p>
+                            </div>
+                            <img src="Assets/HOME_MY_SERVICE(01).png" title="SERVICE(01)" alt="SERVICE(01)">
+                        </div>
+                        <div class="grid-item">
+                            <img src="Assets/HOME_MY_SERVICE(02).png" title="SERVICE(02)" alt="SERVICE(02)">
+                            <div class="service-info-bottom-poster-design">
+                                <p class="SERVICE-NUMBER">02</p>
+                                <p class="SERVICE-DESCRIPTION">POSTER&nbsp;DESIGN</p>
+                            </div>
+                        </div>
+                        <div class="grid-item">
+                            <div class="service-info-top-music-visualisation">
+                                <p class="SERVICE-NUMBER">03</p>
+                                <p class="SERVICE-DESCRIPTION">MUSIC&nbsp;VISUALISATION</p>
+                            </div>
+                            <img src="Assets/HOME_MY_SERVICE(03).png" title="SERVICE(03)" alt="SERVICE(03)">
+                        </div>
+                        <div class="grid-item">
+                            <img src="Assets/HOME_MY_SERVICE(04).png" title="SERVICE(04)" alt="SERVICE(04)">
+                            <div class="service-info-bottom-game-design">
+                                <p class="SERVICE-NUMBER">04</p>
+                                <p class="SERVICE-DESCRIPTION">GAME&nbsp;DESIGN</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
             </section>
-            <section class="MY-SERVICE-SECTION">
+            <!-- <section class="MY-SERVICE-SECTION">
                 <h2>MY SERVICE</h2>
+                <aside id="HOME-TEXTURE">
+                    <img src="Assets/HOME_PAGE_TEXTURE.png" alt="TEXTURE" title="TEXTURE">
+                </aside>
                 <div id="MY-SERVICE-GRID-CONTAINER">
                     <div class="grid-item">
                         <div class="service-info-top-web-production">
@@ -140,7 +260,7 @@
                         </div>
                     </div>
                 </div>
-            </section>
+            </section> -->
             <section id="MY-PROJECT-CASE">
                 <h2>
                     MY PROJECT CASE
