@@ -1,0 +1,47 @@
+/* Original expanded navbar */
+nav {
+    width: 1307px;
+    height: 44px;
+    top: 18px;
+    font-size: 18px;
+}
+
+/* Smooth transitions */
+nav.MAIN-MENU {
+    box-sizing: border-box;
+    transition:
+        width 0.4s ease,
+        height 0.4s ease,
+        top 0.4s ease,
+        font-size 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+nav.MAIN-MENU ul li {
+    transition:
+        padding 0.4s ease,
+        margin 0.4s ease,
+        background-color 0.3s ease;
+}
+
+nav.MAIN-MENU #NAV-LOGO {
+    transition: width 0.4s ease;
+}
+
+/* Compact navbar after scrolling */
+nav.MAIN-MENU.navbar-scrolled {
+    width: 950px;
+    height: 36px;
+    top: 8px;
+    font-size: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+}
+
+nav.MAIN-MENU.navbar-scrolled ul li {
+    padding: 0.45em 1.6em;
+    margin: 0 1em;
+}
+
+nav.MAIN-MENU.navbar-scrolled #NAV-LOGO {
+    width: 120px;
+}
