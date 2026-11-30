@@ -1,62 +1,57 @@
-// ========================================
-// NAVBAR COMPONENT
-// ========================================
+document.addEventListener("DOMContentLoaded", function () {
+  // ========================================
+  // LOAD NAVBAR COMPONENT
+  // ========================================
 
-fetch("components/navbar.html")
-    .then(response => {
-        if (!response.ok) {
-            throw new Error("Failed to load navbar");
-        }
+  const navbarContainer = document.getElementById("navbar");
 
-        return response.text();
+  if (!navbarContainer) {
+    console.error("Navbar placeholder #navbar not found.");
+    return;
+  }
+
+  fetch("../components/navbar.html")
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error(`Failed to load navbar: ${response.status}`);
+      }
+
+      return response.text();
     })
-    .then(data => {
+    .then((data) => {
+      navbarContainer.innerHTML = data;
 
-        const navbarContainer = document.getElementById("navbar");
-
-        if (navbarContainer) {
-
-            navbarContainer.innerHTML = data;
-
-            // Initialise navbar scroll animation
-            initNavbarScroll();
-
-        }
-
+      initNavbarScroll();
     })
-    .catch(error => console.error("Navbar error:", error));
+    .catch((error) => {
+      console.error("Navbar loading error:", error);
+    });
 
+  // ========================================
+  // NAVBAR SHRINK ON SCROLL
+  // ========================================
 
-// ========================================
-// NAVBAR SHRINK ON SCROLL
-// ========================================
-
-function initNavbarScroll() {
-
+  function initNavbarScroll() {
     const navbar = document.querySelector(".MAIN-MENU");
 
     if (!navbar) {
-        return;
+      console.error("MAIN-MENU element not found.");
+      return;
     }
 
     const SCROLL_THRESHOLD = 80;
 
     function updateNavbar() {
-
-        if (window.scrollY > SCROLL_THRESHOLD) {
-            navbar.classList.add("navbar-scrolled");
-        } else {
-            navbar.classList.remove("navbar-scrolled");
-        }
-
+      navbar.classList.toggle(
+        "navbar-scrolled",
+        window.scrollY > SCROLL_THRESHOLD,
+      );
     }
 
-    // Check current scroll position
     updateNavbar();
 
-    // Listen for scrolling
     window.addEventListener("scroll", updateNavbar, {
-        passive: true
+      passive: true,
     });
-
-}
+  }
+});

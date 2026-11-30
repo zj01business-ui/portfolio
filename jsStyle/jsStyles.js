@@ -6,453 +6,349 @@
 
 var currentImageIndex = 0;
 
-
-// ========================================
-// NAVBAR COMPONENT
-// ========================================
-
-fetch("components/navbar.html")
-    .then(response => response.text())
-    .then(data => {
-
-        const navbar = document.getElementById("navbar");
-
-        if (navbar) {
-            navbar.innerHTML = data;
-        }
-
-    })
-    .catch(error => console.error("Navbar error:", error));
-
-
 // ========================================
 // FOOTER COMPONENT
 // ========================================
 
 fetch("components/footer.html")
-    .then(response => response.text())
-    .then(data => {
+  .then((response) => response.text())
+  .then((data) => {
+    const footer = document.getElementById("footer");
 
-        const footer = document.getElementById("footer");
+    if (footer) {
+      footer.innerHTML = data;
+    }
 
-        if (footer) {
-            footer.innerHTML = data;
+    const emailForm = document.getElementById("email-form");
+
+    if (emailForm) {
+      emailForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const userEmail = document.getElementById("user-email");
+
+        if (!userEmail) {
+          return;
         }
 
-        const emailForm = document.getElementById("email-form");
+        const mailtoURL =
+          "mailto:zj01business@gmail.com" +
+          "?subject=" +
+          encodeURIComponent("Project Enquiry") +
+          "&body=" +
+          encodeURIComponent(
+            "Hello,\n\n" + "My email is: " + userEmail.value + "\n\n",
+          );
 
-        if (emailForm) {
-
-            emailForm.addEventListener("submit", function (event) {
-
-                event.preventDefault();
-
-                const userEmail = document.getElementById("user-email");
-
-                if (!userEmail) {
-                    return;
-                }
-
-                const mailtoURL =
-                    "mailto:zj01business@gmail.com" +
-                    "?subject=" + encodeURIComponent("Project Enquiry") +
-                    "&body=" + encodeURIComponent(
-                        "Hello,\n\n" +
-                        "My email is: " + userEmail.value + "\n\n"
-                    );
-
-                window.location.href = mailtoURL;
-
-            });
-
-        }
-
-    })
-    .catch(error => console.error("Footer error:", error));
-
+        window.location.href = mailtoURL;
+      });
+    }
+  })
+  .catch((error) => console.error("Footer error:", error));
 
 // ========================================
 // WHATSAPP COMPONENT
 // ========================================
 
 fetch("components/whatsapp.html")
-    .then(response => response.text())
-    .then(data => {
+  .then((response) => response.text())
+  .then((data) => {
+    const whatsapp = document.getElementById("whatsapp");
 
-        const whatsapp = document.getElementById("whatsapp");
-
-        if (whatsapp) {
-            whatsapp.innerHTML = data;
-        }
-
-    })
-    .catch(error => console.error("WhatsApp error:", error));
-
+    if (whatsapp) {
+      whatsapp.innerHTML = data;
+    }
+  })
+  .catch((error) => console.error("WhatsApp error:", error));
 
 // ========================================
 // POPUP FUNCTIONS
 // ========================================
 
 function openPopup() {
+  try {
+    currentImageIndex = 0;
 
-    try {
+    loadNextImage();
 
-        currentImageIndex = 0;
+    const popupContainer = document.getElementById("popup-container");
+    const case2 = document.getElementById("CASE2");
 
-        loadNextImage();
-
-        const popupContainer = document.getElementById("popup-container");
-        const case2 = document.getElementById("CASE2");
-
-        if (popupContainer) {
-            popupContainer.style.display = "flex";
-        }
-
-        if (case2) {
-            case2.classList.add("popup-opened");
-        }
-
-    } catch (error) {
-
-        console.error("Error in openPopup function:", error);
-
+    if (popupContainer) {
+      popupContainer.style.display = "flex";
     }
 
+    if (case2) {
+      case2.classList.add("popup-opened");
+    }
+  } catch (error) {
+    console.error("Error in openPopup function:", error);
+  }
 }
-
 
 function closePopup() {
+  try {
+    const popupContainer = document.getElementById("popup-container");
+    const case2 = document.getElementById("CASE2");
 
-    try {
-
-        const popupContainer = document.getElementById("popup-container");
-        const case2 = document.getElementById("CASE2");
-
-        if (popupContainer) {
-            popupContainer.style.display = "none";
-        }
-
-        if (case2) {
-            case2.classList.remove("popup-opened");
-        }
-
-    } catch (error) {
-
-        console.error("Error in closePopup function:", error);
-
+    if (popupContainer) {
+      popupContainer.style.display = "none";
     }
 
+    if (case2) {
+      case2.classList.remove("popup-opened");
+    }
+  } catch (error) {
+    console.error("Error in closePopup function:", error);
+  }
 }
-
 
 function loadNextImage(event) {
+  try {
+    const imageSrc = getImageSourceByIndex(currentImageIndex);
+    const popupImage = document.getElementById("popup-image");
 
-    try {
+    if (imageSrc && popupImage) {
+      console.log("Loading next image:", imageSrc);
 
-        const imageSrc = getImageSourceByIndex(currentImageIndex);
-        const popupImage = document.getElementById("popup-image");
+      popupImage.src = imageSrc;
 
-        if (imageSrc && popupImage) {
-
-            console.log("Loading next image:", imageSrc);
-
-            popupImage.src = imageSrc;
-
-            currentImageIndex++;
-
-        }
-
-        if (event) {
-            event.stopPropagation();
-        }
-
-    } catch (error) {
-
-        console.error("Error in loadNextImage function:", error);
-
+      currentImageIndex++;
     }
 
+    if (event) {
+      event.stopPropagation();
+    }
+  } catch (error) {
+    console.error("Error in loadNextImage function:", error);
+  }
 }
-
 
 function getImageSourceByIndex(index) {
+  const imageSources = [
+    "Assets/HIDDEN_FEATURE_PAGE(MOODBOARD).png",
+    "Assets/HIDDEN_FEATURE_PAGE(HOME).png",
+    "Assets/HIDDEN_FEATURE_PAGE(MENU).png",
+    "Assets/HIDDEN_FEATURE_PAGE(STORES).png",
+    "Assets/HIDDEN_FEATURE_PAGE(CONTACT).png",
+  ];
 
-    const imageSources = [
+  if (index >= 0 && index < imageSources.length) {
+    return imageSources[index];
+  }
 
-        "Assets/HIDDEN_FEATURE_PAGE(MOODBOARD).png",
-        "Assets/HIDDEN_FEATURE_PAGE(HOME).png",
-        "Assets/HIDDEN_FEATURE_PAGE(MENU).png",
-        "Assets/HIDDEN_FEATURE_PAGE(STORES).png",
-        "Assets/HIDDEN_FEATURE_PAGE(CONTACT).png"
-
-    ];
-
-    if (index >= 0 && index < imageSources.length) {
-        return imageSources[index];
-    }
-
-    return null;
-
+  return null;
 }
-
 
 // ========================================
 // POPUP EVENT LISTENER
 // ========================================
 
 document.addEventListener("DOMContentLoaded", function () {
+  const popupContainer = document.getElementById("popup-container");
 
-    const popupContainer = document.getElementById("popup-container");
-
-    if (popupContainer) {
-
-        popupContainer.addEventListener("click", function (event) {
-            event.stopPropagation();
-        });
-
-    }
-
+  if (popupContainer) {
+    popupContainer.addEventListener("click", function (event) {
+      event.stopPropagation();
+    });
+  }
 });
-
 
 // ========================================
 // NAVIGATION
 // ========================================
 
 function goToHomePage() {
-    window.location.href = "index.html";
+  window.location.href = "index.html";
 }
-
 
 // ========================================
 // VIDEO FUNCTIONS
 // ========================================
 
 function playVideo() {
+  const video = document.getElementById("myVideo");
+  const case5 = document.getElementById("CASE5");
 
-    const video = document.getElementById("myVideo");
-    const case5 = document.getElementById("CASE5");
+  if (!video || !case5) {
+    return;
+  }
 
-    if (!video || !case5) {
-        return;
-    }
+  if (video.paused) {
+    video.style.display = "block";
+    video.currentTime = 200;
 
-    if (video.paused) {
+    video.play().catch((error) => {
+      console.error("Video playback error:", error);
+    });
 
-        video.style.display = "block";
-        video.currentTime = 200;
+    case5.classList.add("video-playing");
 
-        video.play().catch(error => {
-            console.error("Video playback error:", error);
-        });
+    setContinueText("");
+  } else {
+    video.pause();
 
-        case5.classList.add("video-playing");
+    case5.classList.remove("video-playing");
 
-        setContinueText("");
+    setHoverWords("Continue?");
 
-    } else {
-
-        video.pause();
-
-        case5.classList.remove("video-playing");
-
-        setHoverWords("Continue?");
-
-        setContinueText("");
-
-    }
-
+    setContinueText("");
+  }
 }
-
 
 function setHoverWords(words) {
+  const hoverWords = document.querySelector("#CASE5 .popup-words");
 
-    const hoverWords = document.querySelector("#CASE5 .popup-words");
-
-    if (hoverWords) {
-        hoverWords.textContent = words;
-    }
-
+  if (hoverWords) {
+    hoverWords.textContent = words;
+  }
 }
-
 
 function setContinueText(text) {
+  const continueText = document.querySelector("#CASE5 .continue-text");
 
-    const continueText = document.querySelector("#CASE5 .continue-text");
+  if (continueText) {
+    continueText.textContent = text;
 
-    if (continueText) {
-
-        continueText.textContent = text;
-
-        console.log("Setting continue text:", text);
-
-    }
-
+    console.log("Setting continue text:", text);
+  }
 }
-
 
 // ========================================
 // VIDEO EVENT LISTENERS
 // ========================================
 
 document.addEventListener("DOMContentLoaded", function () {
+  const video = document.getElementById("myVideo");
 
-    const video = document.getElementById("myVideo");
+  if (!video) {
+    return;
+  }
 
-    if (!video) {
-        return;
+  video.addEventListener("click", function () {
+    const case5 = document.getElementById("CASE5");
+
+    setHoverWords("Different pop-up words go here when video is paused.");
+
+    if (!video.paused) {
+      video.pause();
+
+      if (case5) {
+        case5.classList.remove("video-playing");
+      }
+
+      setContinueText("Continue?");
+    }
+  });
+
+  video.addEventListener("ended", function () {
+    const case5 = document.getElementById("CASE5");
+
+    setHoverWords("Different pop-up words go here when video has ended.");
+
+    if (case5) {
+      case5.classList.remove("video-playing");
     }
 
-    video.addEventListener("click", function () {
-
-        const case5 = document.getElementById("CASE5");
-
-        setHoverWords("Different pop-up words go here when video is paused.");
-
-        if (!video.paused) {
-
-            video.pause();
-
-            if (case5) {
-                case5.classList.remove("video-playing");
-            }
-
-            setContinueText("Continue?");
-
-        }
-
-    });
-
-
-    video.addEventListener("ended", function () {
-
-        const case5 = document.getElementById("CASE5");
-
-        setHoverWords("Different pop-up words go here when video has ended.");
-
-        if (case5) {
-            case5.classList.remove("video-playing");
-        }
-
-        setContinueText("");
-
-    });
-
+    setContinueText("");
+  });
 });
-
 
 // ========================================
 // FORM 1 FUNCTIONS
 // ========================================
 
 function showTextarea() {
+  const container = document.getElementById("portfolioSuggestionsContainer");
 
-    const container = document.getElementById("portfolioSuggestionsContainer");
-
-    if (container) {
-        container.style.display = "block";
-    }
-
+  if (container) {
+    container.style.display = "block";
+  }
 }
-
 
 function hideTextarea() {
+  const container = document.getElementById("portfolioSuggestionsContainer");
 
-    const container = document.getElementById("portfolioSuggestionsContainer");
-
-    if (container) {
-        container.style.display = "none";
-    }
-
+  if (container) {
+    container.style.display = "none";
+  }
 }
-
 
 function toggleContactPreference() {
+  const container = document.getElementById("contactPreferenceContainer");
+  const yesRadio = document.getElementById("contactBackYes");
+  const selectField = document.getElementById("contactPreference");
 
-    const container = document.getElementById("contactPreferenceContainer");
-    const yesRadio = document.getElementById("contactBackYes");
-    const selectField = document.getElementById("contactPreference");
+  if (!container || !yesRadio || !selectField) {
+    return;
+  }
 
-    if (!container || !yesRadio || !selectField) {
-        return;
-    }
+  container.style.display = yesRadio.checked ? "block" : "none";
 
-    container.style.display = yesRadio.checked ? "block" : "none";
-
-    selectField.required = yesRadio.checked;
-
+  selectField.required = yesRadio.checked;
 }
 
-
 function toggleAdditionalFields() {
+  const relationshipDropdown = document.getElementById("relationship");
 
-    const relationshipDropdown = document.getElementById("relationship");
+  const dobField = document.getElementById("dobField");
+  const interestColorField = document.getElementById("interestColorField");
+  const raceField = document.getElementById("raceField");
 
-    const dobField = document.getElementById("dobField");
-    const interestColorField = document.getElementById("interestColorField");
-    const raceField = document.getElementById("raceField");
+  const addressFieldLabel = document.querySelector('label[for="address"]');
+  const addressField = document.getElementById("address");
 
-    const addressFieldLabel = document.querySelector('label[for="address"]');
-    const addressField = document.getElementById("address");
+  const companyFieldLabel = document.querySelector('label[for="Company"]');
+  const companyField = document.getElementById("Company");
 
-    const companyFieldLabel = document.querySelector('label[for="Company"]');
-    const companyField = document.getElementById("Company");
+  if (
+    !relationshipDropdown ||
+    !dobField ||
+    !interestColorField ||
+    !raceField ||
+    !addressFieldLabel ||
+    !addressField ||
+    !companyFieldLabel ||
+    !companyField
+  ) {
+    return;
+  }
 
-    if (
-        !relationshipDropdown ||
-        !dobField ||
-        !interestColorField ||
-        !raceField ||
-        !addressFieldLabel ||
-        !addressField ||
-        !companyFieldLabel ||
-        !companyField
-    ) {
-        return;
-    }
+  if (
+    relationshipDropdown.value === "lecturer" ||
+    relationshipDropdown.value === "employer"
+  ) {
+    dobField.style.display = "none";
+    interestColorField.style.display = "none";
+    raceField.style.display = "none";
 
-    if (
-        relationshipDropdown.value === "lecturer" ||
-        relationshipDropdown.value === "employer"
-    ) {
+    addressFieldLabel.style.display = "none";
+    addressField.style.display = "none";
 
-        dobField.style.display = "none";
-        interestColorField.style.display = "none";
-        raceField.style.display = "none";
+    companyFieldLabel.style.display = "block";
+    companyField.style.display = "block";
+  } else if (
+    relationshipDropdown.value === "friends" ||
+    relationshipDropdown.value === "public"
+  ) {
+    dobField.style.display = "block";
+    interestColorField.style.display = "block";
+    raceField.style.display = "block";
 
-        addressFieldLabel.style.display = "none";
-        addressField.style.display = "none";
+    addressFieldLabel.style.display = "block";
+    addressField.style.display = "block";
 
-        companyFieldLabel.style.display = "block";
-        companyField.style.display = "block";
+    companyFieldLabel.style.display = "none";
+    companyField.style.display = "none";
+  } else {
+    dobField.style.display = "block";
+    interestColorField.style.display = "block";
+    raceField.style.display = "block";
 
-    } else if (
-        relationshipDropdown.value === "friends" ||
-        relationshipDropdown.value === "public"
-    ) {
+    addressFieldLabel.style.display = "block";
+    addressField.style.display = "block";
 
-        dobField.style.display = "block";
-        interestColorField.style.display = "block";
-        raceField.style.display = "block";
-
-        addressFieldLabel.style.display = "block";
-        addressField.style.display = "block";
-
-        companyFieldLabel.style.display = "none";
-        companyField.style.display = "none";
-
-    } else {
-
-        dobField.style.display = "block";
-        interestColorField.style.display = "block";
-        raceField.style.display = "block";
-
-        addressFieldLabel.style.display = "block";
-        addressField.style.display = "block";
-
-        companyFieldLabel.style.display = "block";
-        companyField.style.display = "block";
-
-    }
-
+    companyFieldLabel.style.display = "block";
+    companyField.style.display = "block";
+  }
 }
