@@ -154,13 +154,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
-// ========================================
-// NAVIGATION
-// ========================================
 
-function goToHomePage() {
-  window.location.href = "index.html";
-}
 
 // ========================================
 // VIDEO FUNCTIONS

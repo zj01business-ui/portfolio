@@ -12,70 +12,7 @@ main {
   overflow: hidden;
 }
 
-nav {
-  position: fixed;
-  top: 18px;
-  /* left: 5%; */
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: black;
-  border-radius: 10em;
-  border: white 1px solid;
-  z-index: 2;
-  display: flex;
-  justify-content: space-evenly;
-  width: 1307px;
-  height: 44px;
-  font-size: 18px;
-}
 
-nav ul {
-  display: flex;
-  list-style-type: none;
-  align-items: center;
-  text-align: center;
-}
-
-nav ul li {
-  padding: 1em;
-  transition:
-    background-color 0.3s,
-    color 0.3s;
-  margin: 0em 2.5em;
-  padding: 0.8em 3em;
-}
-
-/* LOGO */
-/* LOGO before-after */
-#NAV-LOGO {
-  background: url(../Assets/LOGO_WHITE.png) no-repeat center center black;
-  background-size: contain; /* Adjust as needed */
-  transition:
-    background 0.3s,
-    color 0.3s; /* Add a transition effect for a smooth change */
-  width: 180px;
-  cursor: pointer;
-}
-#NAV-LOGO:hover {
-  background: url(../Assets/LOGO_BLACK.png) no-repeat center center white;
-  background-size: contain; /* Adjust as needed */
-  border-radius: 10em;
-  width: 180px;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-}
-
-nav ul li:hover {
-  background-color: white;
-  border-radius: 2em;
-}
-
-nav li:hover a {
-  color: black;
-}
 
 /* Footer Styles */
 .footer-container {
@@ -253,26 +190,40 @@ footer {
   /* margin-right: 1em; */
 }
 
-#HIRE-ME {
-  margin: 1.4em 3em 1em 0em;
-  background-color: white;
-  border-radius: 10em;
-  padding: 1em 3em 1em 3em;
-  font-size: 18px;
-}
-
-#HIRE-ME a {
-  color: black;
-  text-decoration: none;
-  font-weight: bold;
-}
-
 #FOLLOW-ME {
   font-size: 18px;
   padding-bottom: 1em;
   letter-spacing: 0.5px;
 }
+#HIRE-ME {
+  margin: 1.4em 3em 1em 0em;
+  background-color: white;
+  border-radius: 10em;
+  font-size: 18px;
+}
 
+#HIRE-ME a {
+  display: block;
+  padding: 1em 3em;
+  color: black;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+#DOWNLOAD-RESUME {
+  background-color: black;
+  border: 1px solid white;
+  border-radius: 10em;
+  margin: 1.4em 1em 1em auto;
+}
+
+#DOWNLOAD-RESUME a {
+  display: block;
+  padding: 1em 3em;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
 /* Powered By Styles */
 #FOOTER-BOTTOM {
   font-family: arial;
@@ -292,58 +243,43 @@ footer {
   padding-right: 1em;
 }
 
-
-
-
 .whatsapp-button {
-    position: fixed;
-    right: 25px;
-    bottom: 25px;
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
 
-    height: 38px;
-    padding: 0 16px;
+  height: 38px;
+  padding: 0 16px;
 
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 
-    background-color: #25D366;
-    color: white;
+  background-color: #25d366;
+  color: white;
 
-    border: 1px solid white;
-    border-radius: 10em;
+  border: 1px solid white;
+  border-radius: 10em;
 
-    font-size: 13px;
-    font-weight: bold;
-    text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
 
-    box-sizing: border-box;
-    z-index: 9999;
+  box-sizing: border-box;
+  z-index: 9999;
 
-    transition: background-color 0.3s, transform 0.3s;
+  transition:
+    background-color 0.3s,
+    transform 0.3s;
 }
 
 .whatsapp-button svg {
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
 .whatsapp-button:hover {
-    background-color: #20bd5a;
-    transform: translateY(-2px);
-}
-
-#DOWNLOAD-RESUME {
-    background-color:black;
-    border:1px solid white;
-    border-radius:10em;
-    padding:1em 3em;
-    margin:1.4em 1em 1em auto;
-}
-
-#DOWNLOAD-RESUME a {
-    color:white;
-    text-decoration:none;
-    font-weight:bold;
+  background-color: #20bd5a;
+  transform: translateY(-2px);
 }

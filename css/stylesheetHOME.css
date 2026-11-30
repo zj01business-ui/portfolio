@@ -1,3 +1,13 @@
+/* LI-home */
+/* li.home-menu {
+    background-color: white;
+    border-radius: 2em;
+}
+
+li.home-menu a {
+    color: black;
+} */
+
 /* Header Styles */
 header {
     background-image: url(../Assets/HOME_BANNER.png);
@@ -285,15 +295,6 @@ h2 {
 
 
 
-/* LI-home */
-li.home-menu {
-    background-color: white;
-    border-radius: 2em;
-}
-
-li.home-menu a {
-    color: black;
-}
 
 
 
